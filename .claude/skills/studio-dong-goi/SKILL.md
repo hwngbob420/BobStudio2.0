@@ -16,4 +16,4 @@ description: Đóng gói và phát hành video YouTube - tiêu đề, thumbnail,
 7. Sau khi lên sóng chạy bảng kiểm. Đủ **48 giờ** mới rút kết luận từ số liệu.
 8. Đưa số về bước chọn đề tài và hook của tập sau.
 
-Tài liệu: `references/CHUAN-DONG-GOI.md`, `references/KIEM-SAU-LEN-SONG.md` (bảng kiểm thật của tập 2, dùng làm mẫu), `references/BAI-HOC-PHAT-HANH.md`. Kỹ năng đi kèm: `lanh-packaging-adbreak`.
+Tài liệu: `references/CHUAN-DONG-GOI.md`, `references/KIEM-SAU-LEN-SONG.md` (bảng kiểm mẫu), `references/BAI-HOC-PHAT-HANH.md`. Kỹ năng đi kèm: `lanh-packaging-adbreak`.

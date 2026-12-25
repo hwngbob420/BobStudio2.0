@@ -109,16 +109,8 @@ Lưu ý: "What if" dễ làm người xem chờ video giải thích khoa học. 
 | **B** | What If You Couldn't Stop Reading Everyone's SCORE Out Loud? (60) | Người lịch sự nhất đang xúc phạm cả phố và không ngừng được | Theo giữa khung, kính quặp sau tai, hai tay kéo gọng, miệng há. Hai bên hàng xóm phẫn nộ chỉ vào, bánh kem úp dưới đất. You đứng sau, tay che mặt | **OVERDRAWN!** trong bong bóng thoại |
 | **C** | What If Your Dad Was SECRETLY Santa? (36) | Ông bố áo kẻ bình thường mà cái bóng lại là ông già Noel | Tiền cảnh: You quay về phía máy, chết sững, tay còn trên kệ sơn đang mở; trong phòng lộ ủng đen và bản đồ mái nhà. Hậu cảnh: Bố đứng trên đầu cầu thang ngược sáng, bóng đổ dài xuống tường thành dáng ông già Noel đội mũ, vác bao | **HE KNOWS** |
 
-### Tập 2 "Do Not Insert"
+**Bản lên trước:** dùng **A**; vì khi phép thử không rõ kết quả, YouTube giữ bản tải lên đầu tiên.
 
-| | Tiêu đề | Nghịch lý | Cảnh | Chữ |
-|---|---|---|---|---|
-| **A** | What If Your Christmas Stocking ATE Everything? (47) | Chiếc tất nuốt trọn chiếc bốt to bằng đứa trẻ | Tất đỏ khổng lồ căng phồng hình chiếc bốt. You mặc pyjama đang ấn nốt cổ bốt vào, mặt hoảng vì tất nuốt quá nhanh; chiếc đinh treo cong oằn. Thẻ vàng to treo trên tất | `DO NOT INSERT` trên thẻ |
-| **B** | What If You Fed Your Dad's BOOT to a Magic Stocking? (52) | Bố đi một bốt một dép hồng giữa tuyết, thủ phạm đứng ngay cạnh | Bố toàn thân, mặt lạnh, một bốt đen một dép bông hồng to rõ. You đứng cạnh, mắt lảng đi, giấu chiếc tất đỏ sau lưng. Mũi tên chỉ dép | **SEEN MY BOOT?** (lời của Bố trong phim) |
-| **C** | What If a Stocking TRADED Your Stuff for Presents? (50) | Bỏ đồ của mình vào, quà ra lại đề tên người khác | Tất đỏ ở giữa. Trái: Moxie hoảng, hàm giữ răng hồng bay vào tất. Phải: hộp quà bật ra trước mặt Kevin đang sướng rơn. You ở giữa phía sau, tỉnh bơ | **IN** đỏ, **OUT** xanh lá, hai mũi tên |
+**Giữ kín:** liệt kê các bí mật của tập mà thumbnail, tiêu đề và mô tả không được lộ.
 
-**Bản lên trước:** cả hai tập dùng **A**; vì khi phép thử không rõ kết quả, YouTube giữ bản tải lên đầu tiên.
-
-**Giữ kín:** con số của Bố, ai làm chiếc bánh, ý nghĩa thật của con số, gói quà của Theo, chủ nhân nét chữ trên thẻ.
-
-Tập 3 theo cùng quy trình, viết nghịch lý trước khi quay.
+Tập sau theo cùng quy trình, viết nghịch lý trước khi quay.

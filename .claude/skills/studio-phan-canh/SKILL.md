@@ -22,4 +22,4 @@ description: Chuyển kịch bản khoá thành storyboard và shots.json, kèm 
 
 **Cổng C3:** mọi cảnh có shot phủ, đủ trường, `shots.json` khớp `storyboard.md`, dựng được.
 
-Tài liệu: `references/LIEN-MACH.md`. Mã: `scripts/lien_mach.py` sinh bảng liền mạch và tự báo thiếu người; `scripts/vi-du-tap-5.py` là bảng đã điền thật. Hai file này chạy trong thư mục tập của project gốc. Kỹ năng đi kèm: `lanh-visual-script`.
+Tài liệu: `references/LIEN-MACH.md`. Mã: `scripts/lien_mach.py` sinh bảng liền mạch và tự báo thiếu người; bảng đã điền của các tập chưa chiếu không đưa vào đây. Mã chạy trong thư mục tập của project gốc. Kỹ năng đi kèm: `lanh-visual-script`.

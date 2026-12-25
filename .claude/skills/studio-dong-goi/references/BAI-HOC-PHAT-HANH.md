@@ -18,13 +18,13 @@
 
 **Điểm chung:** chuyện lạ to đùng mà một người trong ảnh coi là bình thường.
 
-**Áp vào tập 3, bản A:** Kevin không nhìn You, không hoảng: mắt lim dim, đang đánh răng, bọt trắng quanh miệng, mặc pyjama. Toàn bộ sự hoảng nằm ở You. Đèn ngủ của Kevin là nguồn sáng chính.
+**Cách áp:** dồn toàn bộ sự hoảng vào một người, người còn lại tỉnh như không.
 
 **Thay đổi trong khuôn:** thêm luật 13 (đèn) vào `CHUAN-DONG-GOI.md`.
 
 ## 25/12 · Số ngày đầu của tập 1
 
-Sau gần một ngày: 45 lượt xem, 913 lượt hiển thị, tỉ lệ bấm 1,8%, xem trung bình 2:12 (hôm trước 4:19 với 16 lượt). Có khối trong Studio ghi 117 lượt hiển thị thay vì 913.
+Sau một ngày, lượt xem, lượt hiển thị và thời gian xem trung bình còn nhảy mạnh, và hai khối trong Studio ghi lượt hiển thị khác nhau.
 
 **Bài học:** con số ngày đầu đổi quá mạnh để dựa vào mà sửa gì.
 

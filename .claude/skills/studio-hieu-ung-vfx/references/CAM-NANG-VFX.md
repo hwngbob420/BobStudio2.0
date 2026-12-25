@@ -56,22 +56,20 @@ Tiếng chạm khớp đúng pose 2. Hậu Kỳ cần biết số khung của po
 **Cần thêm, theo thứ tự:** (1) rung máy năm loại; (2) khựng và nhoè dáng; (3) mây bụi ba giai đoạn nở, cuộn, tan; (4) bụi phấn sáng chạy theo nét vẽ; (5) mảnh vụn nảy và nằm lại; (6) hạt bụi trong luồng nắng; (7) quầng sáng và loé khi mở cửa; (8) hạt bẩn dính trước ống kính; (9) hơi nước; (10) vệt sáng "click" rất nhẹ.
 Để trong `pipeline/clay/dien_anh/`, mỗi hiệu ứng gọi bằng một dòng trong bảng shot.
 
-## 6. Chỗ dùng ở tập 3 (đề xuất, đạo diễn hình được đổi)
+## 6. Chọn hiệu ứng theo chuyện
 
-| Shot | Chuyện | Hiệu ứng |
-|---|---|---|
-| S01-01 | Moxie kéo | nảy nhẹ theo từng cú giật, bồ hóng rơi |
-| S04-05 | tường mở lần đầu | nét phấn sáng chạy vòng, bụi phấn, máy đẩy vào |
-| S05-04 | mở ra phòng nha sĩ | loé trắng tràn vào phòng tối rồi mắt quen dần |
-| **S07-08** | sập cửa | **va vừa**, khựng, bồ hóng phụt bốn cạnh, một cục rơi muộn |
-| S08-08 | Moxie đụng gạch | nảy nhẹ, khựng, bụi nhỏ quanh mũi |
-| S13-01 | Moxie rũ như chó | vòng bồ hóng văng, nhoè dáng |
-| **S15-10** | bồ hóng đổ ập | rền rồi **va lớn**, hạt bẩn dính ống kính |
-| S17-13 | tường siết | rền nhẹ, vụn gạch rơi |
-| **S17-17** | tường nhả You | **va lớn nhất phim**: khựng, mây bụi phủ kín khung, cửa sập là cú thứ hai, bụi tan mới thấy You |
-| S21-04 | thẻ rơi ra | bụi thổi trong luồng đèn |
+| Chuyện | Hiệu ứng |
+|---|---|
+| người kéo vật nặng | nảy nhẹ theo từng cú giật, bụi rơi |
+| cửa hoặc tường mở ra lần đầu | nét sáng chạy vòng, bụi mịn, máy đẩy vào |
+| từ phòng tối bước ra chỗ sáng | loé trắng tràn vào rồi mắt quen dần |
+| sập cửa | **va vừa**, khựng, bụi phụt bốn cạnh, một cục rơi muộn |
+| đụng đầu vào tường | nảy nhẹ, khựng, bụi nhỏ |
+| rũ người cho sạch | vòng bụi văng, nhoè dáng |
+| đồ đổ ập xuống | rền rồi **va lớn**, hạt bẩn dính ống kính |
+| cú lớn nhất phim, mỗi tập một lần | khựng, mây bụi phủ kín khung, cú va thứ hai, bụi tan mới thấy người |
 
-**Cấm hiệu ứng mạnh:** S11, S14, S18, S19. Chỉ tuyết, hơi thở, bụi nắng.
+**Cấm hiệu ứng mạnh** ở cảnh tâm sự và cảnh kết. Chỉ tuyết, hơi thở, bụi nắng.
 
 ## 7. An toàn cho người xem
 

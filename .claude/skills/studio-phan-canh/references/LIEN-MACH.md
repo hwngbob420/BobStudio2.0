@@ -1,17 +1,17 @@
 # Mẫu cột liền mạch trong storyboard (dùng từ tập 6)
 
-Vì sao có: sáng 25/12 tập 3 phải quay lại hơn mười shot vì storyboard không ghi ai còn đứng trong cảnh (S15-14 bố nhìn You mà You không có trong khung; S17-13 Kevin biến mất giữa hai shot; You sạch ở S14 trong khi S13 và S15 lấm).
+Vì sao có: sáng 25/12 tập 3 phải quay lại hơn mười shot vì storyboard không ghi ai còn đứng trong cảnh (một người nhìn sang người kia mà người kia không có trong khung; một người biến mất giữa hai shot; vết lấm mất rồi lại hiện).
 
 ## Sáu cột, mỗi shot đều phải có
 
-| Cột | Ghi gì | Ví dụ từ phim của mình |
+| Cột | Ghi gì | Ví dụ |
 |---|---|---|
-| Trong phòng, đứng đâu | **Mọi người đang ở đó**, kể cả người không nói và người ngoài khung. Ai đi ra thì ghi shot họ đi | Tập 5 S20: Bố đóng dấu, You, Theo, Moxie vẫn đứng trong bóng |
-| Phải thấy trong khung | Người và đồ mà hình bắt buộc có, gồm cả đồ đang treo khi đứng giờ | Tập 4 S09-04: sữa và bánh còn treo |
-| Tay | Tay trái, tay phải cầm gì. Đổi tay thì phải có shot thấy đổi | Tập 4: dải giấy tay phải (S19-02) |
-| Quần áo và dấu trên người | Bộ đồ, giày, mũ; lấm, ria bút dạ, tuyết. Dấu nào mất thì ghi mất ở đâu | Tập 4 S06-04: ria bút dạ |
-| Giờ | Đồng hồ trên hình chỉ mấy giờ; chưa thấy đồng hồ thì ghi buổi | Tập 4 S15: đồng hồ 18:00, giờ thật 18:22 |
-| Vật giữ nguyên | Đồ trên bàn, trên sàn, cửa mở hay đóng, đèn | Tập 5 S14: bát đường ở mép bàn |
+| Trong phòng, đứng đâu | **Mọi người đang ở đó**, kể cả người không nói và người ngoài khung. Ai đi ra thì ghi shot họ đi | một người nói, ba người kia vẫn đứng trong bóng |
+| Phải thấy trong khung | Người và đồ mà hình bắt buộc có, gồm cả đồ đang treo khi đứng giờ | cốc sữa đổ còn treo giữa không |
+| Tay | Tay trái, tay phải cầm gì. Đổi tay thì phải có shot thấy đổi | tờ giấy ở tay phải |
+| Quần áo và dấu trên người | Bộ đồ, giày, mũ; lấm, ria bút dạ, tuyết. Dấu nào mất thì ghi mất ở đâu | áo khoác còn bám tuyết |
+| Giờ | Đồng hồ trên hình chỉ mấy giờ; chưa thấy đồng hồ thì ghi buổi | đồng hồ tường 18:00 |
+| Vật giữ nguyên | Đồ trên bàn, trên sàn, cửa mở hay đóng, đèn | cái bát ở mép bàn |
 
 ## Cách làm
 

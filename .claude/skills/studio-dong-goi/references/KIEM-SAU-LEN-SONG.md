@@ -1,10 +1,8 @@
-# Kiểm sau khi lên sóng · Tập 2 (T0Br7-nUU0Q)
+# Kiểm sau khi lên sóng (mẫu)
 
-Lên sóng 21:00 ngày 25/12/2026. Chỉ xem và ghi. Thấy sai thì báo CEO và Trợ lý trước khi sửa.
+Ghi giờ lên sóng và link video. Chỉ xem và ghi. Thấy sai thì báo CEO và Trợ lý trước khi sửa.
 
-Link: https://youtu.be/T0Br7-nUU0Q
-
-## Ngay sau 21:00
+## Ngay sau khi lên sóng
 
 - [ ] Danh sách nội dung ghi "Công khai".
 - [ ] Mở link ở trang xem: phát được, có tiếng, chọn được 1080p trở lên (nếu còn đang xử lý thì ghi giờ).
@@ -20,16 +18,12 @@ Link: https://youtu.be/T0Br7-nUU0Q
 
 ## Quảng cáo và kiểm duyệt
 
-- [ ] Trang kiếm tiền: ghi đúng trạng thái (ngày 24/12 đang "Tắt", chờ CEO quyết bảng tự đánh giá). Phát hành không tự bật.
+- [ ] Trang kiếm tiền: ghi đúng trạng thái. Phát hành không tự bật.
 - [ ] Bản quyền và nguyên tắc cộng đồng: không có khiếu nại.
 - [ ] Không bị giới hạn độ tuổi; đối tượng vẫn là "không dành cho trẻ em".
 - [ ] Bình luận đang giữ để duyệt: đếm số chờ, báo CEO.
 
-## Tối đó và sáng 26/12
+## Tối đó và sáng hôm sau
 
 - [ ] Trang ngôn ngữ: có bản lồng tiếng tự động thì không đăng, ghi danh sách ngôn ngữ gửi Trợ lý.
 - [ ] Ghi dòng đầu vào `phat-hanh/SO-LIEU.md`, cả tập 1.
-
-## Chờ CEO, chưa làm
-
-Playlist "My Dad Was Santa", bình luận ghim, ảnh bìa và ảnh đại diện kênh.
