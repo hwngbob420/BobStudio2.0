@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 Rubber-Hose — 5s Scene Demo</title>
+<style>
+  :root { --ink: #1A1A1A; --cream: #F3E7CF; --red: #D8432F; --mustard: #E0A526; --teal: #5E8C8A; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #14110D; overflow: hidden; font-family: Georgia, "Times New Roman", serif; }
+
+  /* 1920×1080 stage, scaled to fit the viewport by JS */
+  #viewport { position: absolute; inset: 0 0 56px 0; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--cream); overflow: hidden; }
+  #camera, .layer { position: absolute; inset: 0; }
+  #camera { transform-origin: 40% 62%; }
+  .layer { pointer-events: none; }
+
+  /* Background plate: pushed back so the characters own the frame */
+  #L-bg img { position: absolute; left: -4%; top: -4%; width: 108%; height: 108%; object-fit: cover; opacity: .55; }
+
+  /* Actor = a stack of pose sprites sharing one foot point; only one pose is visible at a time */
+  .actor { position: absolute; width: 0; height: 0; }
+  .actor > .poses { position: absolute; left: 0; bottom: 0; transform-origin: 50% 100%; }
+  .actor img.pose { position: absolute; bottom: 0; left: 0; transform: translateX(-50%); visibility: hidden; }
+  #you  { left: 420px;  top: 925px; }
+  #duck { left: 1010px; top: 935px; }
+
+  .prop { position: absolute; }
+  #chart { left: 1330px; top: 250px; width: 470px; transform-origin: 50% 0%; }
+  #chart img, .emote img { display: block; width: 100%; }
+  .emote { position: absolute; transform-origin: 50% 100%; }
+  #em-q     { left: 380px; top: 330px; width: 80px; }
+  #em-sweat { left: 505px; top: 430px; width: 80px; }
+
+  /* Caption bar */
+  #caption { position: absolute; left: 50%; bottom: 34px; width: 1100px; height: 96px; margin-left: -550px; display: grid; place-items: center;
+             background: var(--cream); border: 6px solid var(--ink); border-radius: 12px; box-shadow: 10px 10px 0 var(--ink); transform-origin: 50% 100%; }
+  .cap { grid-area: 1 / 1; font-size: 44px; font-weight: 700; font-style: italic; color: var(--ink); letter-spacing: .5px; }
+
+  /* Transport bar (not part of the render) */
+  #transport { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; display: flex; gap: 14px; align-items: center; padding: 0 16px; background: #221C14; color: #D9CDB4; font: 14px "Segoe UI", system-ui, sans-serif; }
+  #transport button { background: var(--red); color: #fff; border: 0; border-radius: 8px; padding: 8px 16px; font: inherit; font-weight: 600; cursor: pointer; }
+  #scrub { flex: 1; accent-color: var(--mustard); }
+  #clock { width: 90px; font-variant-numeric: tabular-nums; }
+  #assets-status { opacity: .7; }
+</style>
+</head>
+<body>
+
+<div id="viewport">
+<div id="stage">
+  <div id="camera">
+    <div class="layer" id="L-bg"><img src="assets/bg_office_openplan.png" alt=""></div>
+
+    <div class="layer" id="L-props">
+      <div class="prop" id="chart"><img src="assets/viz_charts_01.png" alt=""></div>
+    </div>
+
+    <div class="layer" id="L-actors">
+      <!-- data-pose names are what the timeline switches between -->
+      <div class="actor" id="duck"><div class="poses">
+        <img class="pose" data-pose="crossed" src="assets/chr_duck_poses_narrator_01.png" alt="">
+        <img class="pose" data-pose="point"   src="assets/chr_duck_poses_narrator_02.png" alt="">
+        <img class="pose" data-pose="clap"    src="assets/chr_duck_poses_narrator_06.png" alt="">
+      </div></div>
+      <div class="actor" id="you"><div class="poses">
+        <img class="pose" data-pose="stand"  src="assets/chr_you_poses_idle_01.png" alt="">
+        <img class="pose" data-pose="shrug"  src="assets/chr_you_poses_idle_03.png" alt="">
+        <img class="pose" data-pose="thumb" data-k="0.92"  src="assets/chr_you_poses_reaction_02.png" alt="">
+      </div></div>
+    </div>
+
+    <div class="layer" id="L-fx">
+      <div class="emote" id="em-q"><img src="assets/fx_emotes_01.png" alt=""></div>
+      <div class="emote" id="em-sweat"><img src="assets/fx_emotes_03.png" alt=""></div>
+    </div>
+  </div>
+
+  <!-- HUD sits outside the camera so it never moves with the push-in -->
+  <div class="layer" id="L-hud">
+    <div id="caption">
+      <span class="cap">Bạn đi làm đúng giờ.</span>
+      <span class="cap">Lương của bạn thì không.</span>
+      <span class="cap">Chúc mừng.</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<div id="transport">
+  <button id="replay">↻ Replay</button>
+  <input id="scrub" type="range" min="0" max="5" step="0.001" value="0">
+  <span id="clock">0.00 / 5.00</span>
+  <span id="assets-status"></span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+// One factor per character; data-k on a pose corrects sheets that Muse drew at a slightly different scale.
+const SPRITE_SCALE = { you: 0.86, duck: 0.92 };
+
+function fit() {
+  const vp = $('#viewport').getBoundingClientRect();
+  const s = Math.min(vp.width / 1920, vp.height / 1080);
+  gsap.set('#stage', { scale: s, x: (vp.width - 1920 * s) / 2, y: (vp.height - 1080 * s) / 2 });
+}
+addEventListener('resize', fit);
+
+function loadSprites() {
+  const imgs = [...document.querySelectorAll('#stage img')];
+  return Promise.all(imgs.map((img) => new Promise((done) => {
+    const ok = () => {
+      const actor = img.closest('.actor');
+      if (actor) img.style.height = `${img.naturalHeight * SPRITE_SCALE[actor.id] * (+img.dataset.k || 1)}px`;
+      done(img.naturalWidth > 0);
+    };
+    if (img.complete) ok(); else { img.onload = ok; img.onerror = () => done(false); }
+  }))).then((r) => { $('#assets-status').textContent = `sprites: ${r.filter(Boolean).length}/${r.length} loaded`; });
+}
+
+function buildTimeline() {
+  const tl = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+  const caps = gsap.utils.toArray('.cap');
+
+  // Pose swap: hard cut to another sprite + a squash-and-settle so the cut reads as a move, not a glitch.
+  const pose = (actor, name, at) => {
+    const all = gsap.utils.toArray(`#${actor} .pose`);
+    tl.set(all, { autoAlpha: (i, el) => (el.dataset.pose === name ? 1 : 0) }, at)
+      .fromTo(`#${actor} .poses`, { scaleX: 1.12, scaleY: 0.86 }, { scaleX: 1, scaleY: 1, duration: 0.42, ease: 'elastic.out(1, 0.45)', immediateRender: false }, at);
+  };
+  const caption = (i, at) => {
+    tl.set(caps, { autoAlpha: (j) => (j === i ? 1 : 0) }, at)
+      .fromTo('#caption', { scaleY: 0.8 }, { scaleY: 1, duration: 0.3, ease: 'back.out(3)', immediateRender: false }, at);
+  };
+
+  gsap.set('#you', { x: -700 });
+  gsap.set('#duck', { y: 620 });
+  gsap.set('#chart', { y: -700, rotation: -14 });
+  gsap.set('.emote', { scale: 0 });
+  gsap.set('.pose, .cap', { autoAlpha: 0 });
+
+  // Slow push-in over the whole shot; the plate drifts a little slower for depth.
+  tl.fromTo('#camera', { scale: 1 }, { scale: 1.06, duration: 5, ease: 'none' }, 0)
+    .fromTo('#L-bg', { x: 20 }, { x: -20, duration: 5, ease: 'none' }, 0);
+
+  // BEAT 1 (0.0–1.2s) — YOU shuffles in, stops, stands there.
+  pose('you', 'stand', 0);
+  caption(0, 0);
+  tl.to('#you', { x: 0, duration: 0.9, ease: 'power3.out' }, 0)
+    .to('#you .poses', { y: -14, duration: 0.11, repeat: 7, yoyo: true, ease: 'sine.inOut' }, 0.02)
+    .fromTo('#you .poses', { rotation: 5 }, { rotation: 0, duration: 0.5, ease: 'back.out(3)' }, 0.85);
+
+  // BEAT 2 (1.1–2.6s) — the narrator rises into frame, already unimpressed; the chart drops in; he points at it.
+  pose('duck', 'crossed', 1.1);
+  tl.to('#duck', { y: 0, duration: 0.55, ease: 'back.out(1.6)' }, 1.1)
+    .to('#chart', { y: 0, rotation: 3, duration: 0.5, ease: 'bounce.out' }, 1.75);
+  pose('duck', 'point', 2.05);
+  tl.to('#chart', { rotation: -2, duration: 0.18, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 2.1);
+
+  // BEAT 3 (2.6–3.6s) — YOU does not follow. Shrug, question mark.
+  caption(1, 2.5);
+  pose('you', 'shrug', 2.65);
+  tl.to('#em-q', { scale: 1, duration: 0.35, ease: 'back.out(3)' }, 2.75)
+    .to('#em-q', { rotation: 10, duration: 0.2, repeat: 3, yoyo: true, ease: 'sine.inOut' }, 2.95);
+
+  // BEAT 4 (3.6–5.0s) — blank thumbs-up, slow sarcastic clap, one sweat drop.
+  caption(2, 3.6);
+  tl.to('#em-q', { scale: 0, duration: 0.15, ease: 'power2.in' }, 3.6);
+  pose('you', 'thumb', 3.7);
+  pose('duck', 'clap', 3.85);
+  tl.to('#duck .poses', { scaleX: 1.04, scaleY: 0.97, duration: 0.16, repeat: 5, yoyo: true, ease: 'sine.inOut' }, 4.0)
+    .to('#em-sweat', { scale: 1, duration: 0.3, ease: 'back.out(3)' }, 4.2)
+    .to('#em-sweat', { y: 26, duration: 0.5, ease: 'power1.in' }, 4.45);
+
+  tl.set({}, {}, 5); // pad to exactly 5.000s
+  return tl;
+}
+
+fit();
+loadSprites().then(() => {
+  const tl = buildTimeline();
+  const scrub = $('#scrub'), clock = $('#clock');
+  tl.eventCallback('onUpdate', () => {
+    scrub.value = tl.time();
+    clock.textContent = `${tl.time().toFixed(2)} / ${tl.duration().toFixed(2)}`;
+  });
+  scrub.addEventListener('input', () => tl.pause().time(+scrub.value));
+  $('#replay').addEventListener('click', () => tl.restart());
+
+  // Render-pipeline hook: a headless browser calls seek(frame / fps) and screenshots #stage.
+  window.timeline = tl;
+  window.seek = (t) => tl.pause().time(t, false);
+  tl.play(0);
+});
+</script>
+</body>
+</html>
