@@ -6,31 +6,24 @@ Cách BOB BRO MEDIA làm một tập phim hoạt hình đất sét cho YouTube b
 
 ```mermaid
 flowchart TD
-    CEO([CEO: định hướng]) --> TL{{Trợ lý điều phối}}
-    TL --> B1
-
-    subgraph ND [Phòng Nội dung]
-        B1[1. Đề tài] -->|C1 · CEO duyệt| B2[2. Kịch bản]
-        B4[4. Storyboard theo giọng]
-    end
-    subgraph HK [Phòng Hậu kỳ]
-        B3[3. Thu và khoá giọng]
-        B7[7. Tiếng, nhạc, phụ đề, ghép]
-    end
-    subgraph HA [Phòng Hình ảnh]
-        B5[5. Nháp hình] -->|V2 · soát nháp| B6[6. Quay 2K ban đêm]
-    end
-    B2 -->|C2 · khoá lời| B3
-    B3 -->|độ dài thật| B4
-    B4 -->|C3 · dựng được| B5
-    B6 -->|V3 · đủ clip| B7
-    B7 --> B8{8. Phòng Chiếu}
-    B8 -->|chưa đạt| SUA[Phiếu sửa về đúng phòng]
-    B8 -->|đạt, CEO xem| B9[9. Phát hành]
-    B9 --> B10[10. Đọc số 24h, 48h, 7 ngày]
-    B10 -.->|bài học cho tập sau| B1
-    B2 -.->|3 tiêu đề và thumbnail| B9
+    B1["1 · Đề tài<br/>Nội dung"]:::nd -->|"C1: CEO duyệt"| B2["2 · Kịch bản, 3 tiêu đề<br/>Nội dung"]:::nd
+    B2 -->|"C2: khoá lời"| B3["3 · Thu và khoá giọng<br/>Hậu kỳ"]:::hk
+    B3 -->|"độ dài thật"| B4["4 · Storyboard theo giọng<br/>Nội dung"]:::nd
+    B4 -->|"C3: dựng được"| B5["5 · Dựng asset, nháp hình<br/>Hình ảnh"]:::ha
+    B5 -->|"V1, V2: nháp đạt"| B6["6 · Quay 2K ban đêm<br/>Hình ảnh"]:::ha
+    B6 -->|"V3: đủ clip"| B7["7 · Tiếng, nhạc, phụ đề, ghép<br/>Hậu kỳ"]:::hk
+    B7 --> B8["8 · Phòng Chiếu<br/>Giám duyệt, CEO"]:::pc
+    B8 -->|"duyệt"| B9["9 · Phát hành, thử A/B<br/>Phát hành"]:::ph
+    B9 --> B10["10 · Đọc số 24h, 48h, 7 ngày<br/>Phát hành"]:::ph
+    B8 -.->|"chưa đạt: phiếu sửa về đúng phòng"| B5
+    classDef nd fill:#2f6f4f,color:#fff,stroke:#1d4a34
+    classDef hk fill:#7a4b9a,color:#fff,stroke:#523068
+    classDef ha fill:#b5562b,color:#fff,stroke:#7d3a1c
+    classDef pc fill:#8a6d1b,color:#fff,stroke:#5f4a10
+    classDef ph fill:#2b6a9e,color:#fff,stroke:#1c4769
 ```
+
+Xanh lá là Nội dung, tím là Hậu kỳ, cam là Hình ảnh, vàng là Phòng Chiếu, xanh dương là Phát hành. Trợ lý điều phối cả mười bước. Số liệu ở bước 10 quay về bước 1 của tập sau.
 
 Từng bước giao gì, ai duyệt: **[docs/1-LUONG-LAM-VIEC.md](docs/1-LUONG-LAM-VIEC.md)**
 
