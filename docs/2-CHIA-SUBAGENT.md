@@ -28,7 +28,7 @@ Vì subagent bắt đầu với đầu óc trống nên mọi thứ cần nhớ 
 ## Ai chạy song song, ai phải chờ
 
 ```mermaid
-flowchart LR
+flowchart TD
     minh[minh-trend] --> vy1{vy: đề tài} --> lan[lan-kich-ban] --> vy2{vy: kịch bản}
     vy2 --> giong[Hậu kỳ: khoá giọng] --> quan[quan-phan-canh] --> vy3{vy: storyboard}
     vy3 --> khoa[khoa: chia việc]
